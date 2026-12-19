@@ -35,21 +35,73 @@
 
 ---
 
-## 3. Planned Frontend Structure (Reference from `clinicease-upgraded.zip`)
-> Note: This structure reflects the planned/legacy bundle reference; actual source files have not all been committed to this repository yet.
+## 3. Planned Tech Stack & Responsibility Matrix
+| Layer | File / Module | Responsibility |
+| :--- | :--- | :--- |
+| Markup | HTML5 pages | Structure for public, patient, doctor, and admin views |
+| Styling | `css/app.css`, `css/main.css` | Design tokens, layout grids, responsive components |
+| API Client | `js/api.js` | Centralized HTTP requests, base URL, error handling |
+| Auth Flow | `js/auth.js` | Session/token state and route guards |
+| Localization | `js/i18n.js` | Multi-language labels and text switching |
+| Appearance | `js/theme.js`, `js/bg-wallpaper.js`, `js/icons.js` | Theme switching, wallpapers, iconography |
+
+---
+
+## 4. Planned Frontend Structure (Reference from `clinicease-upgraded.zip`)
+> Note: This tree reflects the planned/legacy bundle reference; actual source files have not all been committed to this repository yet.
 
 ```text
 group08-clinic-appointments-frontend/
-├── index.html, home.html, login.html, register.html
-├── doctors.html, doctor.html, services.html, appointment.html
-├── dashboard.html, admin.html, profile.html, notifications.html, settings.html
+├── index.html
+├── home.html
+├── appointment.html
+├── dashboard.html
+├── admin.html
+├── doctor.html
+├── doctors.html
+├── login.html
+├── register.html
+├── profile.html
+├── notifications.html
+├── services.html
+├── settings.html
 ├── css/
 │   ├── app.css
 │   └── main.css
 ├── js/
-│   ├── api.js, auth.js, layout.js, util.js, extra.js
-│   ├── home.js, booking.js, slotpicker.js, doctor.js, dashboard.js, admin.js
-│   └── i18n.js, icons.js, theme.js, bg-wallpaper.js
+│   ├── admin.js
+│   ├── api.js
+│   ├── auth.js
+│   ├── bg-wallpaper.js
+│   ├── booking.js
+│   ├── dashboard.js
+│   ├── doctor.js
+│   ├── extra.js
+│   ├── home.js
+│   ├── i18n.js
+│   ├── icons.js
+│   ├── layout.js
+│   ├── slotpicker.js
+│   ├── theme.js
+│   └── util.js
 ├── assets/
+│   ├── admin-avatar.jpg
+│   ├── admin-clinic-hero.svg
+│   ├── doctor-clinic-hero.svg
+│   ├── notifications-hero.svg
+│   ├── patient-avatar.jpg
+│   ├── services-hero.svg
+│   └── settings-hero.svg
 ├── image/
+│   ├── clinicease-logo.svg
+│   ├── doctor-emily.svg
+│   ├── doctor-michael.svg
+│   ├── doctor-sarah.svg
+│   └── doctors/
+│       ├── dr-claire-bennett.png
+│       ├── dr-david-miller.png
+│       ├── dr-emily-carter.png
+│       ├── dr-michael-chen.png
+│       ├── dr-sarah-johnson.png
+│       └── dr-sophia-chan.png
 └── README.md
