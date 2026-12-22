@@ -1,107 +1,75 @@
-# ClinicEase – Frontend README
+# ClinicEase — Clinic Appointment Booking System (Frontend)
 
-- **Project:** ClinicEase (Clinical Appointment Ecosystem)
-- **Class / Group:** Class A — Group 08
-- **Current Status:** Documentation & architecture planning phase (full frontend code upload pending)
-- **Frontend Repository:** `group08-clinic-appointments-frontend`
-- **Backend Repository:** `group08-clinic-appointments-backend`
+> **Easy Booking, Better Healthcare.**
 
----
+WEP A Generation 2027 · **Web A – Group 08** · Instructor: **HUT Sreypov**
 
-## 1. Team & Roles (Group 08)
-| Member | Gender | Class | Position | Primary Focus |
-| :--- | :---: | :---: | :--- | :--- |
-| Vandet Thea | M | A | Team Lead | Architecture, API contract coordination, repo & release oversight |
-| Sreypin Taing | F | A | Back-end | Server logic, database design, auth & REST API endpoints |
-| Sreynich San | F | A | Front-end | UI/UX layout, booking/dashboard pages, client-side states |
+ClinicEase helps patients see available times and book doctor appointments online, and helps clinic staff manage schedules without double booking.
 
----
+Backend repository: **group08-clinic-appointments-backend**
 
-## 2. Project Scope & Planned Features
-**ClinicEase** is planned as a clinical appointment web platform with three main workflows:
+## Team Members
 
-### 2.1 Patient & Public Flow
-- Clinic landing/overview and service discovery
-- Account registration, login, and profile management
-- Doctor browsing, slot selection, appointment booking, and notifications
+| Member | Position | Responsibilities |
+| --- | --- | --- |
+| Vandet Thea | Team Lead & DevOps Support | Coordination, API planning, GitHub and deployment support |
+| Sreypin Taing | Back-end & PostgreSQL/API | Database design, SQL, Node.js, Express API |
+| Sreynich San | Front-end UI | User interface and frontend integration |
 
-### 2.2 Doctor & Schedule Flow
-- Doctor directory and individual doctor profiles
-- Schedule visibility and appointment status presentation
+## Technologies
 
-### 2.3 Admin & Operations Flow
-- Appointment queue monitoring and filtering
-- Clinic settings and status updates
+HTML, CSS, JavaScript (ES6+), DOM, Fetch API, async/await
 
----
+## Run with the backend (default)
 
-## 3. Planned Tech Stack & Responsibility Matrix
-| Layer | File / Module | Responsibility |
-| :--- | :--- | :--- |
-| Markup | HTML5 pages | Structure for public, patient, doctor, and admin views |
-| Styling | `css/app.css`, `css/main.css` | Design tokens, layout grids, responsive components |
-| API Client | `js/api.js` | Centralized HTTP requests, base URL, error handling |
-| Auth Flow | `js/auth.js` | Session/token state and route guards |
-| Localization | `js/i18n.js` | Multi-language labels and text switching |
-| Appearance | `js/theme.js`, `js/bg-wallpaper.js`, `js/icons.js` | Theme switching, wallpapers, iconography |
+1. Start the backend (see its README). It runs on `http://localhost:3000`.
+2. Open this folder in VS Code.
+3. Right-click `index.html` → **Open with Live Server**.
 
----
+## Run in demo mode (no backend)
 
-## 4. Planned Frontend Structure (Reference from `clinicease-upgraded.zip`)
-> Note: This tree reflects the planned/legacy bundle reference; actual source files have not all been committed to this repository yet.
+Set `enabled: false` in `js/config.js`, then open with Live Server. Data is saved in the browser (`localStorage`).
+
+## Demo Accounts
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Patient | `patient@clinicease.com` | `1234` |
+| Doctor | `sarah@clinicease.com` | `sarah` |
+| Admin | `admin@clinicease.com` | `admin` |
+
+## Features
+
+**Patient:** register, log in/out, edit profile, view doctors and services, see free slots, book, check status, reschedule, cancel (up to 2 hours before), in-app notifications.
+
+**Doctor:** log in, daily schedule and appointments, update status and notes, view working hours (the admin sets them), history.
+
+**Admin:** dashboard and reports, manage all appointments (search, filter, status, CSV export), add / edit / remove doctors, doctor schedules, add / edit patients, **Users & Roles** (create accounts, change roles, reset passwords, delete), settings.
+
+Safety rules: a doctor with upcoming appointments cannot be removed, you cannot change or delete your own account, and the clinic always keeps at least one admin.
+
+## Structure
 
 ```text
-group08-clinic-appointments-frontend/
-├── index.html
-├── home.html
-├── appointment.html
-├── dashboard.html
-├── admin.html
-├── doctor.html
-├── doctors.html
-├── login.html
-├── register.html
-├── profile.html
-├── notifications.html
-├── services.html
-├── settings.html
-├── css/
-│   ├── app.css
-│   └── main.css
-├── js/
-│   ├── admin.js
-│   ├── api.js
-│   ├── auth.js
-│   ├── bg-wallpaper.js
-│   ├── booking.js
-│   ├── dashboard.js
-│   ├── doctor.js
-│   ├── extra.js
-│   ├── home.js
-│   ├── i18n.js
-│   ├── icons.js
-│   ├── layout.js
-│   ├── slotpicker.js
-│   ├── theme.js
-│   └── util.js
-├── assets/
-│   ├── admin-avatar.jpg
-│   ├── admin-clinic-hero.svg
-│   ├── doctor-clinic-hero.svg
-│   ├── notifications-hero.svg
-│   ├── patient-avatar.jpg
-│   ├── services-hero.svg
-│   └── settings-hero.svg
-├── image/
-│   ├── clinicease-logo.svg
-│   ├── doctor-emily.svg
-│   ├── doctor-michael.svg
-│   ├── doctor-sarah.svg
-│   └── doctors/
-│       ├── dr-claire-bennett.png
-│       ├── dr-david-miller.png
-│       ├── dr-emily-carter.png
-│       ├── dr-michael-chen.png
-│       ├── dr-sarah-johnson.png
-│       └── dr-sophia-chan.png
-└── README.md
+index.html, login.html, register.html, home.html      public pages
+dashboard.html, appointment.html, doctors.html,
+services.html, notifications.html, profile.html,
+settings.html                                         patient pages
+doctor.html                                           doctor portal
+admin.html                                            admin (views switch by #hash)
+js/config.js        demo mode ↔ real backend switch
+js/api.js           every data call: demo data + fetch() backend mode
+js/admin.js, js/admin-manage.js   admin views and forms
+js/util.js, icons.js, layout.js, i18n.js (EN/Khmer), booking.js, slotpicker.js, auth.js, ...
+css/                main.css + app-*.css split by area (load order matters)
+assets/, image/     images and fonts
+docs/API.md         the frontend ↔ backend contract
+docs/proposal.md    project proposal
+docs/CHANGES.md     what changed in the latest version
+```
+
+## Demo-mode limits
+
+- Passwords are plain text in `localStorage` and role checks run in the browser. The real backend hashes passwords and checks roles on the server.
+- Double-booking is only blocked inside one browser in demo mode. The real rule is the database unique index.
+- Reminders are in-app only (no email/SMS).
