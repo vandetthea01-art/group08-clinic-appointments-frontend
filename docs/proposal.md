@@ -22,7 +22,7 @@ Project Proposal | WEP & SNAC Generation 2027 | Web A – Group 08
 | Member | Role | Main Responsibilities |
 |---|---|---|
 | Vandet Thea | Team Lead & DevOps Support | Team coordination, API planning, GitHub and deployment support |
-| Sreyping Taing | Back-end & PostgreSQL/API | Database design, PostgreSQL, Node.js, Express API |
+| Sreypin Taing | Back-end & PostgreSQL/API | Database design, PostgreSQL, Node.js, Express API |
 | Sreynich San | Front-end UI | Website design, booking pages, dashboard and responsive layout |
 
 ---
