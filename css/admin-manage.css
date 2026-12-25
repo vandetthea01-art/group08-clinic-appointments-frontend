@@ -1,0 +1,140 @@
+.mng-form .fg {
+    margin-bottom: 12px;
+}
+
+.mng-form textarea {
+    width: 100%;
+    resize: vertical;
+}
+
+.mng-hint {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.mng-error {
+    margin: 4px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bad-bg);
+    color: var(--bad);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mng-fieldset {
+    border: 1px dashed var(--line, #d6dee8);
+    border-radius: 12px;
+    padding: 10px 14px 4px;
+    margin: 6px 0 12px;
+}
+
+.mng-fieldset legend {
+    padding: 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.mng-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+}
+
+.mng-count {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #eef3f8;
+    font-size: 13px;
+}
+
+.mng-role {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #eef3f8;
+}
+
+.mng-role.role-admin {
+    background: #fde8e8;
+    color: #9b1c1c;
+}
+
+.mng-role.role-doctor {
+    background: #e0f2f1;
+    color: #0f6b66;
+}
+
+.mng-role.role-patient {
+    background: #e6efff;
+    color: #1d4ed8;
+}
+
+.admin-doctor-actions {
+    flex-wrap: wrap;
+}
+
+.mng-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.mng-table {
+    min-width: 0;
+    width: 100%;
+}
+
+.mng-table td {
+    vertical-align: middle;
+}
+
+.patient-table-card .patient-table.mng-table {
+    table-layout: fixed;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+.patient-table-card .patient-table.mng-table th:nth-child(1) {
+    width: 26% !important;
+}
+
+.patient-table-card .patient-table.mng-table th:nth-child(2) {
+    width: 11% !important;
+}
+
+.patient-table-card .patient-table.mng-table th:nth-child(3) {
+    width: 17% !important;
+}
+
+.patient-table-card .patient-table.mng-table th:nth-child(4) {
+    width: 46% !important;
+}
+
+.patient-table.mng-table td {
+    overflow-wrap: anywhere;
+}
+
+.patient-table.mng-table td.patient-actions-cell {
+    overflow-wrap: normal;
+}
+
+@media (min-width: 1000px) {
+    .mng-actions {
+        flex-wrap: nowrap;
+    }
+}
+
+@media (max-width: 999px) {
+    .patient-table-card .patient-table.mng-table {
+        table-layout: auto;
+        min-width: 760px !important;
+    }
+}

@@ -22,7 +22,7 @@ HTML, CSS, JavaScript (ES6+), DOM, Fetch API, async/await
 
 ## Run with the backend (default)
 
-1. Start the backend (see its README). It runs on `http://localhost:3000`.
+1. Start the backend (see its README). It runs at `http://localhost:3000`.
 2. Open this folder in VS Code.
 3. Right-click `index.html` → **Open with Live Server**.
 
@@ -40,7 +40,7 @@ Set `enabled: false` in `js/config.js`, then open with Live Server. Data is save
 
 ## Features
 
-**Patient:** register, log in/out, edit profile, view doctors and services, see free slots, book, check status, reschedule, cancel (up to 2 hours before), in-app notifications.
+**Patient:** register, log in/out, edit profile, view doctors and services, see free slots, book, check status, reschedule, cancel (at least 24 hours before the appointment), in-app notifications.
 
 **Doctor:** log in, daily schedule and appointments, update status and notes, view working hours (the admin sets them), history.
 
@@ -51,21 +51,75 @@ Safety rules: a doctor with upcoming appointments cannot be removed, you cannot 
 ## Structure
 
 ```text
-index.html, login.html, register.html, home.html      public pages
-dashboard.html, appointment.html, doctors.html,
-services.html, notifications.html, profile.html,
-settings.html                                         patient pages
-doctor.html                                           doctor portal
-admin.html                                            admin (views switch by #hash)
-js/config.js        demo mode ↔ real backend switch
-js/api.js           every data call: demo data + fetch() backend mode
-js/admin.js, js/admin-manage.js   admin views and forms
-js/util.js, icons.js, layout.js, i18n.js (EN/Khmer), booking.js, slotpicker.js, auth.js, ...
-css/                main.css + app-*.css split by area (load order matters)
-assets/, image/     images and fonts
-docs/API.md         the frontend ↔ backend contract
-docs/proposal.md    project proposal
-docs/CHANGES.md     what changed in the latest version
+group08-clinic-appointments-frontend/
+│
+├── assets/
+│   ├── fonts/
+│   │   ├── Battambang-Bold.ttf
+│   │   └── Battambang-Regular.ttf
+│   ├── admin-avatar.jpg
+│   ├── admin-clinic-hero.svg
+│   ├── ambient-sky.js
+│   ├── doctor-clinic-hero.svg
+│   ├── notifications-hero.svg
+│   ├── patient-avatar.jpg
+│   ├── services-hero.svg
+│   └── settings-hero.svg
+│
+├── css/
+│   ├── admin-dashboard.css
+│   ├── admin-directories.css
+│   ├── admin-manage.css
+│   ├── admin-operations.css
+│   ├── app-base.css
+│   ├── doctor-portal.css
+│   ├── localization.css
+│   ├── main.css
+│   └── profiles.css
+│
+├── docs/
+│   ├── API.md
+│   ├── CHANGES.md
+│   └── proposal.md
+│
+├── image/
+│   ├── doctors-opt/
+│   └── clinicease-logo.svg
+│
+├── js/
+│   ├── admin-manage.js
+│   ├── admin.js
+│   ├── api.js
+│   ├── auth.js
+│   ├── bg-wallpaper.js
+│   ├── booking.js
+│   ├── config.js
+│   ├── dashboard.js
+│   ├── doctor.js
+│   ├── extra.js
+│   ├── home.js
+│   ├── i18n.js
+│   ├── icons.js
+│   ├── layout.js
+│   ├── slotpicker.js
+│   ├── theme.js
+│   ├── ui-polish.js
+│   └── util.js
+│
+├── admin.html
+├── appointment.html
+├── dashboard.html
+├── doctor.html
+├── doctors.html
+├── home.html
+├── index.html
+├── login.html
+├── notifications.html
+├── profile.html
+├── register.html
+├── services.html
+├── settings.html
+└── README.md
 ```
 
 ## Demo-mode limits
