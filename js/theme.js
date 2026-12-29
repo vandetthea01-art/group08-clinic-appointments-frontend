@@ -27,10 +27,10 @@
             document.querySelectorAll("[data-theme-toggle]").forEach((el) => {
                 const night = resolve() === "night";
                 el.setAttribute("aria-pressed", String(night));
-                el.setAttribute("aria-label", `Switch to ${night ? "Morning" : "Night"} theme`);
-                el.title = `Switch to ${night ? "Morning" : "Night"}`;
-                const label = el.querySelector("[data-theme-label]");
-                if (label) label.textContent = night ? "Night" : "Morning";
+                el.setAttribute("aria-label", "Toggle morning or night theme");
+                el.title = "Morning / Night";
+                const icon = el.querySelector("[data-theme-icon]");
+                if (icon && typeof window.icon === "function") icon.innerHTML = window.icon(night ? "moon" : "sun", 18);
             });
         }
     };

@@ -430,6 +430,10 @@
         padding-inline: 10px;
         font-size: 13px;
       }
+      body[data-page="login"] #topbar .theme-switch {
+        width: 36px;
+        padding: 0;
+      }
       body[data-page="login"] #topbar .ce-language-switch {
         flex: 0 0 auto;
         max-width: 100%;

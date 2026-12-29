@@ -7,7 +7,7 @@ const languageSwitcherMarkup = () => {
     <button type="button" data-ce-lang="km" aria-pressed="${language === "km"}" class="${language === "km" ? "active" : ""}">ខ្មែរ</button>
   </div>`;
 };
-const themeSwitcherMarkup = () => `<button type="button" class="theme-switch" data-theme-toggle aria-pressed="false"><span aria-hidden="true">◐</span><span data-theme-label>Morning</span></button>`;
+const themeSwitcherMarkup = () => `<button type="button" class="theme-switch" data-theme-toggle aria-label="Toggle morning or night theme" title="Morning / Night" aria-pressed="false"><span data-theme-icon aria-hidden="true">${icon("sun", 18)}</span></button>`;
 CE.patientAvatarKey = (email) => `ce3_patient_avatar:${String(email || "").trim().toLowerCase()}`;
 CE.patientAvatarSource = (email) => {
     const saved = localStorage.getItem(CE.patientAvatarKey(email));
