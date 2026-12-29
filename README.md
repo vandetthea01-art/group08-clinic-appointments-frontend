@@ -40,11 +40,16 @@ Set `enabled: false` in `js/config.js`, then open with Live Server. Data is save
 
 ## Features
 
+<<<<<<< HEAD
 **Patient:** register, log in/out, edit profile, view doctors and services, see free slots, book, check status, reschedule, cancel (at least 24 hours before the appointment), in-app notifications.
+=======
+**Patient:** register, log in/out, edit profile, view doctors and services, see free slots, book, check status, reschedule, cancel (at least 1 day / 24 hours before), in-app notifications.
+>>>>>>> origin/main
 
 **Doctor:** log in, daily schedule and appointments, update status and notes, view working hours (the admin sets them), history.
 
-**Admin:** dashboard and reports, manage all appointments (search, filter, status, CSV export), add / edit / remove doctors, doctor schedules, add / edit patients, **Users & Roles** (create accounts, change roles, reset passwords, delete), settings.
+**Admin:** dashboard and reports, manage all 
+appointments (search, filter, status, CSV export), add / edit / remove doctors, doctor schedules, add / edit patients, **Users & Roles** (create accounts, change roles, reset passwords, delete), settings.
 
 Safety rules: a doctor with upcoming appointments cannot be removed, you cannot change or delete your own account, and the clinic always keeps at least one admin.
 
