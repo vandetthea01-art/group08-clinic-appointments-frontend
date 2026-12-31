@@ -21,6 +21,7 @@
     let appointmentFilter = "all";
     let appointmentSearch = "";
     const statusClass = (status) => status === "Completed" ? "done" : status === "Cancelled" ? "cancelled" : "upcoming";
+    const appointmentStatuses = ["Upcoming", "Completed", "Cancelled"];
     const patientAvatar = (name) => `<span class="doctor-patient-avatar">${esc(initials(name))}</span>`;
     const appointmentRow = (a) => `
     <tr>
@@ -28,10 +29,8 @@
       <td data-label="Patient"><div class="doctor-patient">${patientAvatar(a.patientName)}<span><b>${esc(a.patientName)}</b><small>${esc(a.phone || a.email || "Contact not provided")}</small></span></div></td>
       <td data-label="Date &amp; time"><span class="doctor-date-pill">${esc(relativeDay(a.date))}</span><span class="doctor-date-time">${icon("clock", 12)}${esc(fmtTime(a.time))}</span><small class="doctor-cell-sub">${esc(fmtDate(a.date))}${a.date === today ? " · Today" : ""}</small></td>
       <td data-label="Reason"><span class="doctor-reason" title="${esc(a.reason || "Consultation")}">${esc(a.reason || "Consultation")}</span><small class="doctor-reason-category">${esc(a.service || a.specialty || "Consultation")}</small></td>
-      <td>
-        <span class="doctor-status-holder ${statusClass(a.status)}"><select class="doctor-status ${statusClass(a.status)}" data-appointment-status="${esc(a.id)}" data-previous="${esc(a.status)}" aria-label="Status for ${esc(a.patientName)}">
-          ${["Upcoming", "Completed", "Cancelled"].map((s) => `<option${s === a.status ? " selected" : ""}>${s}</option>`).join("")}
-        </select></span>
+      <td data-label="Status">
+        <button type="button" class="doctor-status ${statusClass(a.status)}" data-appointment-status="${esc(a.id)}" data-previous="${esc(a.status)}" aria-label="Status for ${esc(a.patientName)}" aria-haspopup="listbox" aria-expanded="false">${esc(a.status)}<span class="doctor-status-chevron" aria-hidden="true"></span></button>
       </td>
       <td data-label="Clinical notes"><div class="doctor-note-control"><textarea data-appointment-note="${esc(a.id)}" rows="1" maxlength="1000" aria-label="Clinical notes for ${esc(a.patientName)}" placeholder="Add a note...">${esc(a.notes || "")}</textarea><button type="button" class="btn btn-ghost btn-sm" data-save-note="${esc(a.id)}">${icon("check", 13)} Save note</button></div></td>
     </tr>`;
@@ -423,22 +422,7 @@
     }
 
     function bindAppointmentControls() {
-        $$("[data-appointment-status]", view).forEach((select) => {
-            select.onchange = async () => {
-                const previous = select.dataset.previous;
-                select.disabled = true;
-                try {
-                    await api.doctorUpdateAppointment(select.dataset.appointmentStatus, { status: select.value });
-                    toast("Appointment status updated.", "success");
-                    await refreshAppointments();
-                } catch (error) {
-                    select.value = previous;
-                    toast(error.message || "Could not update appointment status.", "error");
-                } finally {
-                    select.disabled = false;
-                }
-            };
-        });
+        $$("[data-appointment-status]", view).forEach((button) => { button.onclick = () => openStatusMenu(button); });
         $$("[data-save-note]", view).forEach((button) => {
             button.onclick = async () => {
                 const id = button.dataset.saveNote;
@@ -456,6 +440,85 @@
                 }
             };
         });
+    }
+
+    let activeStatusButton = null;
+    let statusOutsideHandler = null;
+    function closeStatusMenu(restoreFocus = false) {
+        document.getElementById("doctorStatusMenu")?.remove();
+        if (statusOutsideHandler) document.removeEventListener("pointerdown", statusOutsideHandler);
+        statusOutsideHandler = null;
+        if (activeStatusButton) {
+            activeStatusButton.setAttribute("aria-expanded", "false");
+            activeStatusButton.removeAttribute("aria-controls");
+            if (restoreFocus && activeStatusButton.isConnected) activeStatusButton.focus();
+        }
+        activeStatusButton = null;
+    }
+
+    function openStatusMenu(button) {
+        if (activeStatusButton === button) { closeStatusMenu(); return; }
+        closeStatusMenu();
+        activeStatusButton = button;
+        const menu = document.createElement("div");
+        menu.id = "doctorStatusMenu";
+        menu.className = "doctor-status-menu";
+        menu.setAttribute("role", "listbox");
+        menu.setAttribute("aria-label", "Appointment status");
+        menu.innerHTML = appointmentStatuses.map((status) => `<button type="button" role="option" aria-selected="${status === button.dataset.previous}" data-status-choice="${status}" class="doctor-status-option ${statusClass(status)}"><span class="doctor-status-option-dot"></span><span>${status}</span><span class="doctor-status-option-check">${status === button.dataset.previous ? icon("check", 15) : ""}</span></button>`).join("");
+        document.body.appendChild(menu);
+        button.setAttribute("aria-expanded", "true");
+        button.setAttribute("aria-controls", menu.id);
+        const rect = button.getBoundingClientRect();
+        const menuHeight = menu.offsetHeight;
+        menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - menu.offsetWidth - 8))}px`;
+        menu.style.top = `${rect.bottom + menuHeight + 8 <= window.innerHeight ? rect.bottom + 6 : Math.max(8, rect.top - menuHeight - 6)}px`;
+        const options = [...menu.querySelectorAll("[data-status-choice]")];
+        (options.find((option) => option.getAttribute("aria-selected") === "true") || options[0]).focus();
+        menu.addEventListener("keydown", (event) => {
+            const index = options.indexOf(document.activeElement);
+            if (event.key === "Escape") { event.preventDefault(); closeStatusMenu(true); }
+            else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                options[(index + (event.key === "ArrowDown" ? 1 : options.length - 1)) % options.length].focus();
+            } else if (event.key === "Home" || event.key === "End") {
+                event.preventDefault(); options[event.key === "Home" ? 0 : options.length - 1].focus();
+            }
+        });
+        options.forEach((option) => option.addEventListener("click", () => chooseStatus(button, option.dataset.statusChoice)));
+        menu.addEventListener("focusout", () => setTimeout(() => {
+            if (activeStatusButton === button && !menu.contains(document.activeElement) && document.activeElement !== button) closeStatusMenu();
+        }, 0));
+        statusOutsideHandler = function outside(event) {
+            if (!menu.contains(event.target) && event.target !== button) {
+                closeStatusMenu();
+            }
+        };
+        document.addEventListener("pointerdown", statusOutsideHandler);
+        window.addEventListener("scroll", () => closeStatusMenu(), { once: true, capture: true });
+    }
+
+    async function chooseStatus(button, status) {
+        const previous = button.dataset.previous;
+        closeStatusMenu();
+        button.dataset.previous = status;
+        button.classList.remove("upcoming", "done", "cancelled");
+        button.classList.add(statusClass(status));
+        button.firstChild.textContent = status;
+        button.disabled = true;
+        try {
+            await api.doctorUpdateAppointment(button.dataset.appointmentStatus, { status });
+            toast("Appointment status updated.", "success");
+            await refreshAppointments();
+        } catch (error) {
+            button.dataset.previous = previous;
+            button.classList.remove("upcoming", "done", "cancelled");
+            button.classList.add(statusClass(previous));
+            button.firstChild.textContent = previous;
+            toast(error.message || "Could not update appointment status.", "error");
+        } finally {
+            if (button.isConnected) button.disabled = false;
+        }
     }
 
     async function refreshAppointments() {

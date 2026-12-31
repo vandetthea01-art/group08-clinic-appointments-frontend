@@ -1626,6 +1626,86 @@ body.is-doctor .doctor-status {
     background: transparent !important;
 }
 
+/* Doctor appointment status picker */
+body.is-doctor .doctor-status-holder { display: contents; padding: 0; border: 0; background: none; }
+body.is-doctor .doctor-appointments-table .doctor-status {
+    box-sizing: border-box;
+    width: 150px;
+    min-width: 150px;
+    height: 40px;
+    min-height: 40px;
+    max-width: 150px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 13px 0 14px;
+    border: 1px solid;
+    border-radius: 10px;
+    font: 700 13.5px "Plus Jakarta Sans", "Battambang", sans-serif;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: clip;
+    cursor: pointer;
+    appearance: none;
+    box-shadow: none;
+}
+body.is-doctor .doctor-appointments-table .doctor-status.upcoming { background: #edf5ff !important; border-color: #c7dbf5 !important; color: #245b9c !important; }
+body.is-doctor .doctor-appointments-table .doctor-status.done { background: #edf9f2 !important; border-color: #bfe3ce !important; color: #176b4d !important; }
+body.is-doctor .doctor-appointments-table .doctor-status.cancelled { background: #fff3f4 !important; border-color: #efcbd1 !important; color: #9b3f50 !important; }
+html[data-theme="night"] body.is-doctor .doctor-appointments-table .doctor-status.upcoming { background: #18335A !important; border-color: #2F5F9E !important; color: #CFE3FF !important; }
+html[data-theme="night"] body.is-doctor .doctor-appointments-table .doctor-status.done { background: #163D35 !important; border-color: #2A7A5C !important; color: #B5F5D4 !important; }
+html[data-theme="night"] body.is-doctor .doctor-appointments-table .doctor-status.cancelled { background: #452630 !important; border-color: #8A3A4A !important; color: #FBD0D6 !important; }
+body.is-doctor .doctor-appointments-table .doctor-status:focus { outline: none; box-shadow: none; }
+body.is-doctor .doctor-appointments-table .doctor-status:focus-visible,
+body.is-doctor .doctor-status-menu .doctor-status-option:focus-visible {
+    outline: 3px solid rgba(71, 143, 214, .32);
+    outline-offset: 2px;
+}
+body.is-doctor .doctor-status-chevron {
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    margin: -4px 1px 0 0;
+    border-right: 1.7px solid currentColor;
+    border-bottom: 1.7px solid currentColor;
+    transform: rotate(45deg);
+}
+body.is-doctor .doctor-status-menu {
+    position: fixed;
+    z-index: 10000;
+    width: 176px;
+    padding: 5px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--glass, #fff);
+    box-shadow: 0 12px 30px rgba(22, 42, 61, .2);
+    backdrop-filter: blur(16px);
+}
+body.is-doctor .doctor-status-menu .doctor-status-option {
+    width: 100%;
+    min-height: 38px;
+    display: grid;
+    grid-template-columns: 10px 1fr 16px;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font: 600 13px "Plus Jakarta Sans", "Battambang", sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+body.is-doctor .doctor-status-menu .doctor-status-option:hover,
+body.is-doctor .doctor-status-menu .doctor-status-option[aria-selected="true"] { background: var(--bg-soft); }
+body.is-doctor .doctor-status-option-dot { width: 9px; height: 9px; border-radius: 50%; background: #528bd0; }
+body.is-doctor .doctor-status-option.done .doctor-status-option-dot { background: #2b9b70; }
+body.is-doctor .doctor-status-option.cancelled .doctor-status-option-dot { background: #c85b6b; }
+body.is-doctor .doctor-status-option-check { width: 16px; height: 16px; display: inline-flex; color: var(--primary); }
+body.is-doctor .doctor-status-option-check .ic { width: 15px; height: 15px; }
+
 body.is-doctor .doctor-appointments-hero {
     position: relative;
     display: flex;
