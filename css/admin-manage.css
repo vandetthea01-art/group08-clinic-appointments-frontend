@@ -1,0 +1,244 @@
+.mng-form .fg {
+    margin-bottom: 12px;
+}
+
+.mng-form textarea {
+    width: 100%;
+    resize: vertical;
+}
+
+.mng-hint {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.mng-error {
+    margin: 4px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bad-bg);
+    color: var(--bad);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mng-fieldset {
+    border: 1px dashed var(--line, #d6dee8);
+    border-radius: 12px;
+    padding: 10px 14px 4px;
+    margin: 6px 0 12px;
+}
+
+.mng-fieldset legend {
+    padding: 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.mng-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+}
+
+.mng-count {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #eef3f8;
+    font-size: 13px;
+}
+
+.mng-role {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #eef3f8;
+}
+
+.mng-role.role-admin {
+    background: #fde8e8;
+    color: #9b1c1c;
+}
+
+.mng-role.role-doctor {
+    background: #e0f2f1;
+    color: #0f6b66;
+}
+
+.mng-role.role-patient {
+    background: #e6efff;
+    color: #1d4ed8;
+}
+
+.admin-doctor-actions {
+    flex-wrap: wrap;
+}
+
+/* Admin Manage Doctors card actions: equal 2x2 controls in both themes. */
+body.is-admin #view-doctors .admin-doctor-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: auto;
+}
+
+body.is-admin #view-doctors .admin-doctor-actions .btn {
+    display: inline-flex;
+    width: 100%;
+    height: 40px;
+    min-width: 0;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    overflow: visible;
+    opacity: 1;
+    filter: none;
+    box-shadow: none;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+body.is-admin #view-doctors .admin-doctor-actions .btn > .ic {
+    flex: 0 0 auto;
+}
+
+body.is-admin #view-doctors .admin-doctor-actions [data-doctor-schedule] {
+    border-color: #0f766e;
+    background: #0f766e;
+    color: #fff;
+}
+
+body.is-admin #view-doctors .admin-doctor-actions [data-doctor-schedule]:hover {
+    border-color: #115e59;
+    background: #115e59;
+}
+
+body.is-admin #view-doctors .admin-doctor-actions [data-doctor-view],
+body.is-admin #view-doctors .admin-doctor-actions [data-doctor-edit] {
+    border-color: #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+}
+
+body.is-admin #view-doctors .admin-doctor-actions [data-doctor-view]:hover,
+body.is-admin #view-doctors .admin-doctor-actions [data-doctor-edit]:hover {
+    border-color: #0f766e;
+    background: #f0fdfa;
+}
+
+body.is-admin #view-doctors .admin-doctor-actions [data-doctor-remove] {
+    border-color: #fecaca;
+    background: #fff;
+    color: #b91c1c;
+}
+
+body.is-admin #view-doctors .admin-doctor-actions [data-doctor-remove]:hover {
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+
+body.is-admin #view-doctors .admin-doctor-actions .btn:focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 2px;
+}
+
+html[data-theme="night"] body.is-admin #view-doctors .admin-doctor-actions [data-doctor-view],
+html[data-theme="night"] body.is-admin #view-doctors .admin-doctor-actions [data-doctor-edit] {
+    border-color: #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+html[data-theme="night"] body.is-admin #view-doctors .admin-doctor-actions [data-doctor-view]:hover,
+html[data-theme="night"] body.is-admin #view-doctors .admin-doctor-actions [data-doctor-edit]:hover {
+    border-color: #5bd3c8;
+    background: #334155;
+}
+
+html[data-theme="night"] body.is-admin #view-doctors .admin-doctor-actions [data-doctor-remove] {
+    border-color: #7f1d1d;
+    background: transparent;
+    color: #fca5a5;
+}
+
+html[data-theme="night"] body.is-admin #view-doctors .admin-doctor-actions [data-doctor-remove]:hover {
+    border-color: #7f1d1d;
+    background: #3f1d24;
+}
+
+html[data-theme="night"] body.is-admin #view-doctors .admin-doctor-actions .btn:focus-visible {
+    outline-color: #5bd3c8;
+}
+
+.mng-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.mng-table {
+    min-width: 0;
+    width: 100%;
+}
+
+.mng-table td {
+    vertical-align: middle;
+}
+
+.patient-table-card .patient-table.mng-table {
+    table-layout: fixed;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+.patient-table-card .patient-table.mng-table th:nth-child(1) {
+    width: 26% !important;
+}
+
+.patient-table-card .patient-table.mng-table th:nth-child(2) {
+    width: 11% !important;
+}
+
+.patient-table-card .patient-table.mng-table th:nth-child(3) {
+    width: 17% !important;
+}
+
+.patient-table-card .patient-table.mng-table th:nth-child(4) {
+    width: 46% !important;
+}
+
+.patient-table.mng-table td {
+    overflow-wrap: anywhere;
+}
+
+.patient-table.mng-table td.patient-actions-cell {
+    overflow-wrap: normal;
+}
+
+@media (min-width: 1000px) {
+    .mng-actions {
+        flex-wrap: nowrap;
+    }
+}
+
+@media (max-width: 999px) {
+    .patient-table-card .patient-table.mng-table {
+        table-layout: auto;
+        min-width: 760px !important;
+    }
+}

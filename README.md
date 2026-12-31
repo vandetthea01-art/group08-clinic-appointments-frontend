@@ -22,7 +22,7 @@ HTML, CSS, JavaScript (ES6+), DOM, Fetch API, async/await
 
 ## Run with the backend (default)
 
-1. Start the backend (see its README). It runs on `http://localhost:3000`.
+1. Start the backend (see its README). It runs at `http://localhost:3000`.
 2. Open this folder in VS Code.
 3. Right-click `index.html` → **Open with Live Server**.
 
@@ -40,7 +40,7 @@ Set `enabled: false` in `js/config.js`, then open with Live Server. Data is save
 
 ## Features
 
-**Patient:** register, log in/out, edit profile, view doctors and services, see free slots, book, check status, reschedule, cancel (at least 1 day / 24 hours before), in-app notifications.
+**Patient:** register, log in/out, edit profile, view doctors and services, see free slots, book, check status, reschedule, cancel (at least 24 hours before the appointment), in-app notifications.
 
 **Doctor:** log in, daily schedule and appointments, update status and notes, view working hours (the admin sets them), history.
 
@@ -101,6 +101,7 @@ group08-clinic-appointments-frontend/
 │   ├── i18n.js
 │   ├── icons.js
 │   ├── layout.js
+│   ├── rating.js
 │   ├── slotpicker.js
 │   ├── theme.js
 │   ├── ui-polish.js
