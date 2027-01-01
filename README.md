@@ -1,12 +1,12 @@
 # ClinicEase — Clinic Appointment Booking System (Frontend)
-
-> **Easy Booking, Better Healthcare.**
-
-WEP A Generation 2027 · **Web A – Group 08** · Instructor: **HUT Sreypov**
+Easy Booking, Better Healthcare.
+WEP A Generation 2027 · Web A – Group 08 · Instructor: HUT Sreypov
 
 ClinicEase helps patients see available times and book doctor appointments online, and helps clinic staff manage schedules without double booking.
 
-Backend repository: **group08-clinic-appointments-backend**
+- Live website: https://clinicease.store
+- API health check: https://api.clinicease.store/api/health
+- Backend repository: [group08-clinic-appointments-backend](https://github.com/vandetthea01-art/group08-clinic-appointments-backend)
 
 ## Team Members
 
@@ -20,39 +20,45 @@ Backend repository: **group08-clinic-appointments-backend**
 
 HTML, CSS, JavaScript (ES6+), DOM, Fetch API, async/await
 
-## Run with the backend (default)
+## Deployment
 
-1. Start the backend (see its README). It runs at `http://localhost:3000`.
+- Web server: Nginx serves the frontend over HTTPS
+- API server: Node.js + Express, 3 instances with PM2 cluster mode
+- Database server: PostgreSQL
+
+## Run Locally
+
+By default, js/config.js points to the live API (https://api.clinicease.store).
+
+1. To use a local backend, start it (see its README) and set baseUrl to http://localhost:3000 in js/config.js. Do not commit this change.
 2. Open this folder in VS Code.
-3. Right-click `index.html` → **Open with Live Server**.
+3. Right-click index.html → Open with Live Server.
 
-## Run in demo mode (no backend)
+## Run in Demo Mode (No Backend)
 
-Set `enabled: false` in `js/config.js`, then open with Live Server. Data is saved in the browser (`localStorage`).
+Set enabled: false in js/config.js, then open with Live Server. Data is saved in the browser (localStorage).
 
 ## Demo Accounts
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Patient | `patient@clinicease.com` | `1234` |
-| Doctor | `sarah@clinicease.com` | `sarah` |
-| Admin | `admin@clinicease.com` | `admin` |
+| Patient | patient@clinicease.com | 1234 |
+| Doctor | sarah@clinicease.com | sarah |
+
+Admin credentials are not published. Please contact the team.
 
 ## Features
 
-**Patient:** register, log in/out, edit profile, view doctors and services, see free slots, book, check status, reschedule, cancel (at least 24 hours before the appointment), in-app notifications.
+Patient: register, log in/out, edit profile, view doctors and services, see free slots, book, check status, reschedule, cancel (at least 24 hours before the appointment), in-app notifications.
 
-**Doctor:** log in, daily schedule and appointments, update status and notes, view working hours (the admin sets them), history.
+Doctor: log in, daily schedule and appointments, update status and notes, view working hours (set by the admin), history.
 
-**Admin:** dashboard and reports, manage all appointments (search, filter, status, CSV export), add / edit / remove doctors, doctor schedules, add / edit patients, **Users & Roles** (create accounts, change roles, reset passwords, delete), settings.
+Admin: dashboard and reports, manage all appointments (search, filter, status, CSV export), add/edit/remove doctors, doctor schedules, add/edit patients, Users & Roles (create accounts, change roles, reset passwords, delete), settings.
 
 Safety rules: a doctor with upcoming appointments cannot be removed, you cannot change or delete your own account, and the clinic always keeps at least one admin.
 
-## Structure
-
-```text
+## Project Structure
 group08-clinic-appointments-frontend/
-│
 ├── assets/
 │   ├── fonts/
 │   │   ├── Battambang-Bold.ttf
@@ -65,7 +71,6 @@ group08-clinic-appointments-frontend/
 │   ├── patient-avatar.jpg
 │   ├── services-hero.svg
 │   └── settings-hero.svg
-│
 ├── css/
 │   ├── admin-dashboard.css
 │   ├── admin-directories.css
@@ -76,16 +81,13 @@ group08-clinic-appointments-frontend/
 │   ├── localization.css
 │   ├── main.css
 │   └── profiles.css
-│
 ├── docs/
 │   ├── API.md
 │   ├── CHANGES.md
 │   └── proposal.md
-│
 ├── image/
 │   ├── doctors-opt/
 │   └── clinicease-logo.svg
-│
 ├── js/
 │   ├── admin-manage.js
 │   ├── admin.js
@@ -106,7 +108,6 @@ group08-clinic-appointments-frontend/
 │   ├── theme.js
 │   ├── ui-polish.js
 │   └── util.js
-│
 ├── admin.html
 ├── appointment.html
 ├── dashboard.html
@@ -121,10 +122,7 @@ group08-clinic-appointments-frontend/
 ├── services.html
 ├── settings.html
 └── README.md
-```
-
-## Demo-mode limits
-
-- Passwords are plain text in `localStorage` and role checks run in the browser. The real backend hashes passwords and checks roles on the server.
-- Double-booking is only blocked inside one browser in demo mode. The real rule is the database unique index.
+## Demo-Mode Limits
+- Passwords are plain text in localStorage and role checks run in the browser. The real backend hashes passwords and checks roles on the server.
+- Double booking is only blocked inside one browser in demo mode. The real rule is the database unique index.
 - Reminders are in-app only (no email/SMS).
