@@ -1,6 +1,6 @@
 window.CE_CONFIG = {
   enabled: true,
-  baseUrl: "http://localhost:3000"
+​  baseUrl: "https://api.clinicease.store"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
