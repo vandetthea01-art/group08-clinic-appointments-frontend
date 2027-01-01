@@ -2,7 +2,7 @@
 
 Project Proposal | WEP & SNAC Generation 2027 | Web A – Group 08
 
-> Slogan: Easy Booking, Better Healthcare.
+Slogan: Easy Booking, Better Healthcare.
 
 ---
 
@@ -123,13 +123,13 @@ The system will prevent two patients from booking the same appointment slot.
 - Change appointment date or time.
 - Cancel appointments.
 - Receive appointment reminders.
-r Features
+- ### 6.2 Doctor Features
 
 - Log in to a doctor account.
 - View and update doctor information.
 - View daily appointment schedules.
 - View related patient information.
-- Set available working hours.
+- View available working hours set by the admin.
 - Update appointment status.
 - View appointment history.
 
@@ -181,7 +181,7 @@ We selected the third option because ClinicEase addresses the problems identifie
 | Member | Position | Responsibilities |
 |---|---|---|
 | Vandet Thea | Team Lead & DevOps Support | Survey summary, proposal, GitHub board, team coordination and deployment support |
-| Sreyping Taing | Back-end & PostgreSQL | Database tables, appointment conflict checking, Node.js and Express REST API |
+| Sreypin Taing | Back-end & PostgreSQL | Database tables, appointment conflict checking, Node.js and Express REST API |
 | Sreynich San | Front-end UI | Booking page, slot picker, responsive layout, appointment status and API connection |
 
 All team members will help with coding, documentation, testing, GitHub commits, and basic deployment when needed.
@@ -219,4 +219,3 @@ The system will allow patients to see available appointment times, book appointm
 Through this project, our team will gain practical experience with HTML, CSS, JavaScript, Node.js, Express.js, PostgreSQL, Postman, GitHub, and AWS.
 
 ClinicEase – Easy Booking, Better Healthcare.
-### 6.2 Docto
