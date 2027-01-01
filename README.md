@@ -42,12 +42,7 @@ Set `enabled: false` in `js/config.js`, then open with Live Server. Data is save
 
 ## Demo Accounts
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Patient | patient@clinicease.com | pati9ent425@ |
-| Doctor | sarah@clinicease.com | doc9tor425@ |
-
-Admin credentials are not published. Please contact the team.
+Passwords for the live website are not published. Please contact the team.
 
 ## Features
 
