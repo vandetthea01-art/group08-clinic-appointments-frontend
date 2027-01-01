@@ -277,7 +277,37 @@
     decorateRows();
   }
 
-  const sync = () => { showStars(); decorateRows(); };
+  /* ---------- 3) "My ratings" card on the doctor dashboard ---------- */
+  let mine = null;
+  if (token && user && user.role === "doctor") {
+    mine = await call("/mine").catch(warn("could not load /mine"));
+  }
+  function showMine() {
+    const page = document.querySelector('.doctor-page[data-doctor-page="dashboard"]');
+    if (!mine || !page || page.querySelector(".cer-mine")) return;
+    const add = (parent, tag, text) => {
+      const el = document.createElement(tag);
+      el.textContent = text;   // textContent keeps patient comments from running as HTML
+      parent.appendChild(el);
+      return el;
+    };
+    const box = document.createElement("section");
+    box.className = "cer-mine";
+    box.style.cssText = "margin-top:18px;padding:18px 20px;border-radius:16px;border:1px solid var(--border,#e2e8f0);background:var(--bg,#fff);color:var(--text,#334155)";
+    add(box, "h3", "My Ratings");
+    const avg = mine.reduce((sum, r) => sum + r.stars, 0) / (mine.length || 1);
+    add(box, "p", mine.length ? `⭐ ${avg.toFixed(1)} / 5 (${mine.length})` : "No ratings yet.");
+    mine.forEach((r) => {
+      const row = add(box, "div", "");
+      row.style.cssText = "padding:10px 0;border-top:1px solid var(--border,#e2e8f0)";
+      add(row, "div", "★".repeat(r.stars) + "☆".repeat(5 - r.stars)).style.color = "#f5a623";
+      if (r.comment) add(row, "div", r.comment);
+      add(row, "small", `${r.id} · ${r.date}`);
+    });
+    page.appendChild(box);
+  }
+
+  const sync = () => { showStars(); decorateRows(); showMine(); };
   sync();
   new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
   window.addEventListener("clinicease:languagechange", () => setTimeout(markAllCells, 0));
